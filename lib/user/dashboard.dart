@@ -6,6 +6,7 @@ import 'package:http/http.dart' as http;
 import '../models/user.dart';
 import '../services/auth_service.dart';
 import '../widgets/custom_navbar.dart';
+import 'category_detail_page.dart';
 import 'explore_page.dart';
 
 class Dashboard extends StatefulWidget {
@@ -257,6 +258,10 @@ class _DashboardState extends State<Dashboard> {
               final cat = entry.value;
               final title = (cat['name'] ?? cat['category'] ?? '-').toString();
               final description = (cat['description'] ?? '-').toString();
+              final categoryKey =
+                  (cat['category'] ?? '').toString().trim().isNotEmpty
+                  ? (cat['category'] ?? '').toString().trim()
+                  : title.toLowerCase().trim().replaceAll(' ', '-');
 
               // Color and icon mapping by index
               Color iconColor;
@@ -280,59 +285,77 @@ class _DashboardState extends State<Dashboard> {
                 iconData = Icons.quiz_outlined;
               }
 
-              return Container(
-                width: double.infinity,
-                margin: const EdgeInsets.only(bottom: 20),
-                padding: const EdgeInsets.all(24),
-                decoration: BoxDecoration(
-                  color: Colors.white,
+              return Material(
+                color: Colors.transparent,
+                child: InkWell(
                   borderRadius: BorderRadius.circular(24),
-                  boxShadow: const [
-                    BoxShadow(
-                      color: Color(0x0F0F172A),
-                      blurRadius: 18,
-                      offset: Offset(0, 6),
-                    ),
-                  ],
-                ),
-                child: Row(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Container(
-                      width: 72,
-                      height: 72,
-                      decoration: BoxDecoration(
-                        color: bgColor,
-                        borderRadius: BorderRadius.circular(16),
-                      ),
-                      child: Icon(iconData, color: iconColor, size: 40),
-                    ),
-                    const SizedBox(width: 24),
-                    Expanded(
-                      child: Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: [
-                          Text(
-                            title,
-                            style: const TextStyle(
-                              fontSize: 18,
-                              fontWeight: FontWeight.w800,
-                              color: Color(0xFF1E293B),
+                  onTap: categoryKey.isEmpty || categoryKey == '-'
+                      ? null
+                      : () {
+                          Navigator.of(context).push(
+                            MaterialPageRoute(
+                              builder: (_) => CategoryDetailPage(
+                                category: categoryKey,
+                                title: title,
+                              ),
                             ),
-                          ),
-                          const SizedBox(height: 8),
-                          Text(
-                            description,
-                            style: const TextStyle(
-                              fontSize: 14,
-                              fontWeight: FontWeight.w400,
-                              color: Color(0xFF64748B),
-                            ),
-                          ),
-                        ],
-                      ),
+                          );
+                        },
+                  child: Container(
+                    width: double.infinity,
+                    margin: const EdgeInsets.only(bottom: 20),
+                    padding: const EdgeInsets.all(24),
+                    decoration: BoxDecoration(
+                      color: Colors.white,
+                      borderRadius: BorderRadius.circular(24),
+                      boxShadow: const [
+                        BoxShadow(
+                          color: Color(0x0F0F172A),
+                          blurRadius: 18,
+                          offset: Offset(0, 6),
+                        ),
+                      ],
                     ),
-                  ],
+                    child: Row(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Container(
+                          width: 72,
+                          height: 72,
+                          decoration: BoxDecoration(
+                            color: bgColor,
+                            borderRadius: BorderRadius.circular(16),
+                          ),
+                          child: Icon(iconData, color: iconColor, size: 40),
+                        ),
+                        const SizedBox(width: 24),
+                        Expanded(
+                          child: Column(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [
+                              Text(
+                                title,
+                                style: const TextStyle(
+                                  fontSize: 18,
+                                  fontWeight: FontWeight.w800,
+                                  color: Color(0xFF1E293B),
+                                ),
+                              ),
+                              const SizedBox(height: 8),
+                              Text(
+                                description,
+                                style: const TextStyle(
+                                  fontSize: 14,
+                                  fontWeight: FontWeight.w400,
+                                  color: Color(0xFF64748B),
+                                ),
+                              ),
+                            ],
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
                 ),
               );
             }),
