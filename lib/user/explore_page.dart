@@ -30,10 +30,7 @@ class ExplorePage extends StatelessWidget {
             SizedBox(height: 12),
             Text(
               'Temukan berbagai project dan pembelajaran IoT di sini.',
-              style: TextStyle(
-                fontSize: 14,
-                color: Color(0xFF64748B),
-              ),
+              style: TextStyle(fontSize: 14, color: Color(0xFF64748B)),
               textAlign: TextAlign.center,
             ),
           ],
